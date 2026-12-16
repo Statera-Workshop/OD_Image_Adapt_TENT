@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.284 mean over 2 seeds (range 0.267 - 0.302) |
+| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.282 mean over 4 seeds (range 0.266 - 0.302) |
 
 ## Method
 
@@ -22,6 +22,8 @@ Paper: Wang et al., Tent: Fully Test-Time Adaptation by Entropy Minimization, IC
 |---|---|---|---|---|---|---|---|
 | tent_fl36c | 777 | pass | mAP50_FL36C | 0.267 | 2.609 -> 2.246 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.297, peak_vram_gb=0.890 |
 | tent_fl36c_s778 | 778 | pass | mAP50_FL36C | 0.302 | 2.622 -> 1.801 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.322, peak_vram_gb=0.890 |
+| tent_fl36c_s779 | 779 | pass | mAP50_FL36C | 0.266 | 2.568 -> 2.194 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.376, peak_vram_gb=0.890 |
+| tent_fl36c_s780 | 780 | pass | mAP50_FL36C | 0.291 | 2.673 -> 2.135 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.315, peak_vram_gb=0.890 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -32,7 +34,7 @@ No trained weights for this item; it is applied to the fp32 reference CenterNet 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method tent --name tent_fl36c --epochs 1 --lr 0.0001 --init $P2_ROOT/results/base_fp32/model.pth
