@@ -2,13 +2,13 @@
 
 **Phase 2 item `TestTimeAdaptation` - S-verification (works + converges on simple data) on FashionLetters36**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.282 mean over 4 seeds (range 0.266 - 0.302) |
+| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.291 mean over 6 seeds (range 0.246 - 0.376) |
 
 ## Method
 
@@ -24,6 +24,8 @@ Paper: Wang et al., Tent: Fully Test-Time Adaptation by Entropy Minimization, IC
 | tent_fl36c_s778 | 778 | pass | mAP50_FL36C | 0.302 | 2.622 -> 1.801 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.322, peak_vram_gb=0.890 |
 | tent_fl36c_s779 | 779 | pass | mAP50_FL36C | 0.266 | 2.568 -> 2.194 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.376, peak_vram_gb=0.890 |
 | tent_fl36c_s780 | 780 | pass | mAP50_FL36C | 0.291 | 2.673 -> 2.135 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.315, peak_vram_gb=0.890 |
+| tent_fl36c_s781 | 781 | pass | mAP50_FL36C | 0.376 | 2.458 -> 1.991 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.424, peak_vram_gb=0.890 |
+| tent_fl36c_s782 | 782 | pass | mAP50_FL36C | 0.246 | 2.412 -> 1.973 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.333, peak_vram_gb=0.890 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -45,5 +47,5 @@ Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 1
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Laptop GPU numbers (time, memory) are for reference only.

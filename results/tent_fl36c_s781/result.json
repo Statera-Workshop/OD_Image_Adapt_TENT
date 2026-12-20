@@ -1,0 +1,51 @@
+{
+  "model": "tent_fl36c_s781",
+  "group": "CL",
+  "stage": "S-train",
+  "metric": "mAP50_FL36C",
+  "value": 0.37629702306784885,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 1.0,
+    "metric_min": -0.02
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-19 04:20:25",
+  "extra": {
+    "method": "tent",
+    "args": {
+      "method": "tent",
+      "name": "tent_fl36c_s781",
+      "epochs": 1,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "init": "~/Phase2/results/base_fp32_s781/model.pth",
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "map50_fl36c_no_adapt": 0.0,
+    "map50_fl36c_bn_adapt": 0.4241072353033798,
+    "note": "offline TENT: 1 pass over the unlabeled FL36-C test images, then evaluation with BN statistics re-estimated on the same images",
+    "peak_vram_gb": 0.89,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 2.4582329450869094,
+  "last10_loss": 1.990653956637663,
+  "steps": 512,
+  "gpu_h": 0.015,
+  "end": "2026-12-19 04:21:18"
+}
