@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.291 mean over 6 seeds (range 0.246 - 0.376) |
+| TestTimeAdaptation | M01 perception.detection | unsupervised (test-time) | adapted | pass | 0.290 mean over 8 seeds (range 0.246 - 0.376) |
 
 ## Method
 
@@ -26,6 +26,8 @@ Paper: Wang et al., Tent: Fully Test-Time Adaptation by Entropy Minimization, IC
 | tent_fl36c_s780 | 780 | pass | mAP50_FL36C | 0.291 | 2.673 -> 2.135 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.315, peak_vram_gb=0.890 |
 | tent_fl36c_s781 | 781 | pass | mAP50_FL36C | 0.376 | 2.458 -> 1.991 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.424, peak_vram_gb=0.890 |
 | tent_fl36c_s782 | 782 | pass | mAP50_FL36C | 0.246 | 2.412 -> 1.973 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.333, peak_vram_gb=0.890 |
+| tent_fl36c_s783 | 783 | pass | mAP50_FL36C | 0.291 | 2.566 -> 2.196 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.317, peak_vram_gb=0.890 |
+| tent_fl36c_s784 | 784 | pass | mAP50_FL36C | 0.282 | 2.591 -> 2.025 | 0.01 | map50_fl36c_no_adapt=0.000, map50_fl36c_bn_adapt=0.292, peak_vram_gb=0.890 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
